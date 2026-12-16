@@ -1,0 +1,46 @@
+# YouTube 去广告（Loon 插件）
+# 规则整理自 aoomee/Loon-Adblock 的 YouTube.lpx（2026-12-07），脚本为 Maasea 原作者远程脚本，自动跟随更新。
+# 需开启 MitM over HTTP/2 与 QUIC 回退保护并信任证书。
+
+#!name=YouTube去广告
+#!desc=去除 YouTube / YouTube Music 广告，支持字幕翻译与底栏按钮精简。
+#!author=Maasea
+#!homepage=https://github.com/Maasea/sgmodule
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
+#!tag=去广告
+#!date=2026-12-07
+#!loon_version=3.2.1
+
+[Argument]
+captionLang=select,"zh-Hans","zh-Hant","ja","ko","en","off",tag=字幕翻译语言
+blockUpload=switch,true,tag=屏蔽上传按钮
+blockImmersive=switch,false,tag=屏蔽选段按钮
+blockShorts=switch,true,tag=屏蔽Shorts按钮
+debug=switch,false,tag=启用调试模式
+
+[Rewrite]
+^https:\/\/rr[\w-]+\.googlevideo\.com\/initplayback\? reject-dict
+
+[Script]
+# 信息流
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTube信息流
+
+# 搜索页结果
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/search script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTube搜索
+
+# 首页顶部导航菜单、软件dock菜单栏（导航会误杀）
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/guide script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, argument=[{captionLang},{blockUpload},{blockImmersive},{blockShorts},{debug}], tag=YouTube导航
+
+# 获取配置
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/account\/get_setting script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTube配置
+
+# 播放页
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTube播放页
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/next script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTube播放页next
+
+# 短视频
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\? script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTubePlayer
+http-response ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/reel\/reel_watch_sequence script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=30, tag=YouTube短视频
+
+[MitM]
+hostname = *.googlevideo.com, youtubei.googleapis.com
