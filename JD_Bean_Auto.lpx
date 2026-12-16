@@ -4,7 +4,7 @@
 # 首次使用：保持 Loon 开启并开 MitM，打开京东 App 逛两下，看到「Cookie 已更新」通知即抓取成功。
 
 #!name=京东自动领京豆
-#!desc=每天自动签到领京豆、天天刮京豆、试用频道领京豆。首次需打开京东 App 抓取 Cookie（只存本机）。
+#!desc=每天自动签到领京豆、天天刮京豆、天天赚京豆、试用频道领京豆。首次需打开京东 App 抓取 Cookie（只存本机）。
 #!author=xiaotaiye88 / 6dylan6
 #!homepage=https://github.com/xiaotaiye88/qx-jd-scripts
 #!icon=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png
@@ -23,6 +23,12 @@ cron "21 4,15 * * *" script-path=https://raw.githubusercontent.com/xiaotaiye88/q
 
 # 试用频道领京豆 每天 9:05
 cron "5 9 * * *" script-path=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_trial_bean.qx.js, timeout=300, tag=试用领京豆
+
+# 天天领豆2（快递签到领豆）每天 6:22、14:22
+cron "22 6,14 * * *" script-path=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_deliverySign_sign.qx.js, timeout=120, tag=天天领豆2
+
+# 天天赚京豆 每天 8:50、16:50
+cron "50 8,16 * * *" script-path=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_jrddzjd.qx.js, timeout=300, tag=天天赚京豆
 
 [MitM]
 hostname = api.m.jd.com
