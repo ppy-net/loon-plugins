@@ -1,0 +1,27 @@
+#!name=Spotify 去广告+歌词翻译（圈X版）
+#!desc=由 Reukix/ukix Spotify.sgmodule（Surge版，2026-12-24）转换：首页/搜索/播放页去广告、歌词补全与中文翻译。会员配置部分未包含。QUIC拦截圈X无对应写法，未包含。
+#!author=Reukix（原模块）/ Amani（圈X转换）
+#!homepage=https://github.com/Reukix/ukix
+#!date=2026-12-30
+
+# 广告接口拦截（原 Rule + URL Rewrite + Map Local）
+^https:\/\/aet\.spotify\.com\/ url reject
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon url reject
+^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ url reject
+^https:\/\/.*37i9dQZF1EYkqdzj48dyYq url reject
+^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service url reject-200
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/ads\/v\d+\/ads\/?(?:\?[^#]*)?$ url reject-dict
+
+# 首页去广告
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Home_AdBlock_QX.js
+
+# 搜索页去广告
+^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Search_AdBlock_QX.js
+
+# 歌词补全与中文翻译（默认简体中文）
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Lyrics_QX.js
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Lyrics_QX.js
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Lyrics_QX.js
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Lyrics_QX.js
+
+hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
