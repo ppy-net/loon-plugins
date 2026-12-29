@@ -1,0 +1,9 @@
+#!name=Spotify 首页去广告补丁（圈X版）
+#!desc=去除 Spotify 首页 brand-ad 广告位（如 Sprite 横幅）。配合 Reukix Spotify 模块使用：原模块管播放广告，本补丁补圈X下失效的首页去广告脚本。改自 Reukix/ukix Spotify-home.js，适配圈X bodyBytes 格式。
+#!author=Reukix（原脚本）/ Amani（圈X适配）
+#!homepage=https://github.com/Reukix/ukix
+#!date=2026-12-29
+
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/ppy-net/loon-plugins/main/scripts/Spotify_Home_AdBlock_QX.js
+
+hostname = spclient.wg.spotify.com, *spclient.spotify.com
